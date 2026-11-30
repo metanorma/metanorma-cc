@@ -8,7 +8,9 @@ module Metanorma
       end
 
       def initialize
-        @short = %i[csd cc]
+        # Single name per flavor: the legacy `csd` short was retired with
+        # the DEFAULT_ALIASES table in metanorma-core.
+        @short = %i[cc]
         @input_format = :asciidoc
         @asciidoctor_backend = :cc
       end

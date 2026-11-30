@@ -15,7 +15,10 @@ gem "isodoc", "~> 3.7.9"
 gem "metanorma-mirror", github: "metanorma/metanorma-mirror", branch: "main"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
 gem "relaton", "~> 3.1.8"
-gem "relaton-render", "~> 3.0"
+# The render engine ships inside the consolidated relaton gem (relaton
+# 3.1.x carries lib/relaton/render); the retired standalone
+# relaton-render gem is NOT in the bundle - its copy shadows the
+# monogem's (the metanorma-plateau Unrenderable shadowing; iec#641).
 gem "pubid", "~> 2.0"
 gem "lutaml-model", "~> 0.8" # relaton 3.x declares singular_tolerance (needs 0.8.113+)
 gem "kaleidl", "~> 0.1" # LADL label-style profile engine (metanorma-document#215 item 5)

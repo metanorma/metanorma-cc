@@ -33,3 +33,15 @@ if defined?(Metanorma::Core::Flavors)
                                       end },
                                     ))
 end
+
+# Registry styling: the flavor owns its theme, registered
+# programmatically with the metanorma-document theme system
+# (metanorma-document#219: the presentation engine goes asset-free; the
+# theme config is the flavor gem's asset home).
+begin
+  require "metanorma/html"
+  Metanorma::Html::Theme.register_themes_dir(
+    File.expand_path("themes", __dir__))
+rescue LoadError
+  # metanorma-document unavailable; registry styling inert
+end

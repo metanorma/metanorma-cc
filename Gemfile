@@ -8,7 +8,7 @@ gemspec
 
 # Canonical line: the relaton 3 finals over the α engine line.
 gem "metanorma-generic", github: "metanorma/metanorma-generic", branch: "main"
-gem "metanorma-standoc", "~> 3.5.7"
+gem "metanorma-standoc", "~> 3.5.42"
 gem "metanorma-core", "~> 0.2.7" # published flavor/taste table (metanorma-core#18)
 gem "metanorma-document", "~> 0.5.15"
 gem "isodoc", "~> 3.7.9"

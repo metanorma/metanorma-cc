@@ -160,6 +160,58 @@ RSpec.describe Metanorma::Cc do
     expect(File.read("test.err.html")).to include("Scope must occur before Terms and Definitions")
   end
 
+  it "Warning only once if scope occurs after Terms and Definitions" do
+    Asciidoctor.convert(<<~"INPUT", backend: :cc, header_footer: true)
+      #{VALIDATING_BLANK_HDR}
+
+      .Foreword
+      Foreword
+
+      [bibliography]
+      == Normative References
+
+      == Terms and Definitions
+
+      == Clause
+
+      == Scope
+
+      == Another clause
+
+    INPUT
+    expect(File.read("test.err.html")
+      .scan("Scope must occur before Terms and Definitions").size).to eq 1
+  end
+
+  it "No warning if scope occurs before Terms and Definitions" do
+    Asciidoctor.convert(<<~"INPUT", backend: :cc, header_footer: true)
+      #{VALIDATING_BLANK_HDR}
+
+      .Foreword
+      Foreword
+
+      == Scope
+
+      [bibliography]
+      == Normative References
+
+      == Terms and Definitions
+
+      == First clause
+
+      == Second clause
+
+      [appendix]
+      == Annex
+
+      [bibliography]
+      == Bibliography
+
+    INPUT
+    expect(File.read("test.err.html"))
+      .not_to include("Scope must occur before Terms and Definitions")
+  end
+
   it "Warning if Symbols and Abbreviated Terms does not occur immediately after Terms and Definitions" do
     Asciidoctor.convert(<<~"INPUT", backend: :cc, header_footer: true)
       #{VALIDATING_BLANK_HDR}

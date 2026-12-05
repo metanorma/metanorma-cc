@@ -838,4 +838,14 @@ RSpec.describe Metanorma::Cc do
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
   end
+
+  it "prints the patent rights sentence of the draft warning once on the cover" do
+    xsl = File.read(
+      File.join(File.dirname(__FILE__), "..", "..",
+                "lib", "isodoc", "cc", "cc.standard.xsl"),
+      encoding: "utf-8",
+    )
+    cover = Nokogiri::XML(xsl).at('//xsl:template[@name = "cover-page"]')
+    expect(cover.to_s.scan("Recipients of this draft are invited").size).to eq 1
+  end
 end

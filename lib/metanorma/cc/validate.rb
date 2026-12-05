@@ -85,8 +85,8 @@ module Metanorma
           @log.add("CC_6", nil)
         n = names.shift
         while n&.name == "clause"
-          n&.at("./self::clause[@type = 'scope']")
-          @log.add("CC_6", nil)
+          n&.at("./self::clause[@type = 'scope']") &&
+            @log.add("CC_6", nil)
           n = names.shift
         end
         unless %w(annex references).include? n&.name

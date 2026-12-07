@@ -14,7 +14,7 @@ gem "metanorma-document", "~> 0.5.15"
 gem "isodoc", "~> 3.7.9"
 gem "metanorma-mirror", github: "metanorma/metanorma-mirror", branch: "main"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
-gem "relaton", "~> 3.1.8"
+gem "relaton", "~> 3.1.24"
 # The render engine ships inside the consolidated relaton gem (relaton
 # 3.1.x carries lib/relaton/render); the retired standalone
 # relaton-render gem is NOT in the bundle - its copy shadows the

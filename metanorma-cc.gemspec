@@ -29,8 +29,15 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
   spec.required_ruby_version = Gem::Requirement.new(">= 3.3.0")
 
+  spec.add_dependency "asciidoctor"
+  spec.add_dependency "isodoc", "~> 3.7.9"
+  spec.add_dependency "lutaml-model", "~> 0.8"
+  spec.add_dependency "metanorma-core", "~> 0.2.7"
   spec.add_dependency "metanorma-generic", "~> 3.5.1"
+  spec.add_dependency "metanorma-standoc", "~> 3.5.42"
+  spec.add_dependency "nokogiri"
 
+  spec.add_development_dependency "canon"
   spec.add_development_dependency "debug"
   spec.add_development_dependency "guard", "~> 2.14"
   spec.add_development_dependency "guard-rspec", "~> 4.7"
@@ -41,5 +48,4 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "sassc-embedded", "~> 1"
   spec.add_development_dependency "simplecov", "~> 0.15"
   spec.add_development_dependency "timecop", "~> 0.9"
-  spec.add_development_dependency "canon"#, "= 0.2.3"
 end

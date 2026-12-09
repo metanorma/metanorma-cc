@@ -1,5 +1,4 @@
 require "asciidoctor"
-require "isodoc/cc/html_convert"
 require "isodoc/cc/word_convert"
 require "isodoc/cc/presentation_xml_convert"
 require "metanorma/cc"
@@ -26,8 +25,15 @@ module Metanorma
                                      nil, false, "#{@filename}.pdf")
       end
 
+      # HTML comes from the document-model engine (metanorma-core); the old
+      # IsoDoc HTML converter is removed.
       def html_converter(node)
-        IsoDoc::Cc::HtmlConvert.new(html_extract_attributes(node))
+        Metanorma::Core::Isodoc.create(
+          :cc, presxml: false, html_engine: :document,
+                lang: node&.attr("language") || "en",
+                script: (node && html_extract_attributes(node)[:script]) ||
+                  "Latn"
+        )
       end
 
       def pdf_converter(node)

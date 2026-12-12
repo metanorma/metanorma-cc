@@ -30,11 +30,8 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = Gem::Requirement.new(">= 3.3.0")
 
   spec.add_dependency "asciidoctor"
-  spec.add_dependency "isodoc", "~> 3.7.9"
+  spec.add_dependency "metanorma", "~> 3.0"
   spec.add_dependency "lutaml", "~> 0.12.0"
-  spec.add_dependency "metanorma-core", "~> 0.2.7"
-  spec.add_dependency "metanorma-generic", "~> 3.5.1"
-  spec.add_dependency "metanorma-standoc", "~> 3.5.42"
   spec.add_dependency "nokogiri"
 
   spec.add_development_dependency "canon"

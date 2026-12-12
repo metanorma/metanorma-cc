@@ -31,8 +31,11 @@ module Metanorma
         options_preprocess(options)
         case format
         when :html
-          IsoDoc::Cc::HtmlConvert.new(options)
-            .convert(inname, isodoc_node, nil, outname)
+          Metanorma::Core::Isodoc.create(
+            :cc, presxml: false, html_engine: :document,
+                  lang: options[:language] || "en",
+                  script: options[:script] || "Latn"
+          ).convert(inname, isodoc_node, nil, outname)
         when :doc
           IsoDoc::Cc::WordConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)

@@ -1,4 +1,5 @@
 require "metanorma/processor"
+require "metanorma/docx"
 
 module Metanorma
   module Cc
@@ -20,7 +21,16 @@ module Metanorma
           html: "html",
           pdf: "pdf",
           doc: "doc",
+          docx: "docx",
         )
+      end
+
+      # Metanorma::Docx reads presentation XML: without this the compile
+      # hands :docx the semantic XML, which has no fmt-* renderings.
+      def use_presentation_xml(ext)
+        return true if ext == :docx
+
+        super
       end
 
       def version
@@ -42,6 +52,9 @@ module Metanorma
         when :doc
           IsoDoc::Cc::WordConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
+        when :docx
+          # Shared core DOCX converter; :doc stays on the legacy WordConvert.
+          Metanorma::Docx.convert(isodoc_node || inname, outname)
         when :pdf
           IsoDoc::Cc::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)

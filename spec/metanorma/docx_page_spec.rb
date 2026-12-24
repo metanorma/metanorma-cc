@@ -33,7 +33,7 @@ RSpec.describe Metanorma::Cc::Processor do
       out = File.join(dir, "document.docx")
       described_class.new.output(presentation, "document.xml", out, :docx, {})
       Zip::File.open(out) do |zip|
-        zip.entries.to_h { |e| [e.name, e.get_input_stream.read] }
+        zip.entries.to_h { |e| [e.name, e.get_input_stream(&:read)] }
       end
     end
   end

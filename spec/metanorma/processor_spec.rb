@@ -1,6 +1,8 @@
 require "spec_helper"
+require "metanorma"
 require "metanorma-core"
 require "fileutils"
+require "zip"
 
 RSpec.describe Metanorma::Cc::Processor do
   registry = Metanorma::Registry.instance
@@ -13,7 +15,7 @@ RSpec.describe Metanorma::Cc::Processor do
 
   it "registers output formats against metanorma" do
     output = <<~OUTPUT
-      [[:doc, "doc"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]]
+      [[:doc, "docx"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]]
     OUTPUT
     expect(processor.output_formats.sort.to_s).to be_equivalent_to output.strip
   end
@@ -35,29 +37,25 @@ RSpec.describe Metanorma::Cc::Processor do
       .to be_xml_equivalent_to output
   end
 
-  it "asks for presentation XML for :docx" do
-    expect(processor.use_presentation_xml(:docx)).to be true
-  end
-
-  it "writes DOCX through Metanorma::Docx for :docx" do
-    FileUtils.rm_f "test.docx"
-    expect(IsoDoc::Cc::WordConvert).not_to receive(:new)
-    expect(Metanorma::Docx).to receive(:convert)
-      .with("<x/>", "test.docx") { |_, out| File.binwrite(out, "PK\x03\x04") }
-    processor.output("<x/>", "test.xml", "test.docx", :docx)
+  it "writes a DOCX named .docx for :doc, even when given a .doc name" do
+    xml = "<metanorma xmlns='https://www.metanorma.org/ns/standoc'>" \
+          "<sections><clause id='a'><p id='b'>Text</p></clause></sections>" \
+          "</metanorma>"
+    processor.output(xml, "test.xml", "test.doc", :doc)
     expect(File.binread("test.docx", 2)).to eq "PK"
-  ensure
-    FileUtils.rm_f "test.docx"
+    expect(File).not_to exist("test.doc")
   end
 
-  it "keeps :doc on the legacy WordConvert, not Metanorma::Docx" do
-    FileUtils.rm_f "test.doc"
-    expect(Metanorma::Docx).not_to receive(:convert)
-    processor.output("<cc-standard xmlns='https://www.calconnect.org/standards/csd'><sections/></cc-standard>",
-                     "test.xml", "test.doc", :doc)
-    expect(File.binread("test.doc", 2)).not_to eq "PK"
-  ensure
-    FileUtils.rm_f "test.doc"
-    FileUtils.rm_f "test.xml"
+  it "compiles a request for doc and docx into one .docx" do
+    File.write("test.adoc", "#{VALIDATING_BLANK_HDR}== Clause\n\nText\n")
+    errors = Metanorma::Compile.new
+      .compile("test.adoc", type: :cc, extension_keys: %i[doc docx],
+                            agree_to_terms: true, install_fonts: false,
+                            continue_without_fonts: true)
+    expect(Array(errors)).to be_empty
+    expect(Dir["test.doc*"]).to eq ["test.docx"]
+    Zip::File.open("test.docx") do |zip|
+      expect(zip.read("word/document.xml")).to include "Text"
+    end
   end
 end

@@ -23,7 +23,7 @@ RSpec.describe Metanorma::Cc do
   it "converts a blank document" do
     FileUtils.rm_f "test.html"
     FileUtils.rm_f "test.pdf"
-    FileUtils.rm_f "test.doc"
+    FileUtils.rm_f "test.docx"
     options = [backend: :cc, header_footer: true]
     input = <<~INPUT
       = Document title
@@ -40,7 +40,7 @@ RSpec.describe Metanorma::Cc do
       .to be_xml_equivalent_to output
     expect(File.exist?("test.html")).to be true
     expect(File.exist?("test.pdf")).to be true
-    expect(File.exist?("test.doc")).to be true
+    expect(File.binread("test.docx", 2)).to eq "PK"
   end
 
   it "overrides invalid document type" do

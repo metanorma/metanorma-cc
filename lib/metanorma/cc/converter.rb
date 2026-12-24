@@ -1,6 +1,6 @@
 require "asciidoctor"
-require "isodoc/cc/word_convert"
 require "isodoc/cc/presentation_xml_convert"
+require "metanorma/docx"
 require "metanorma/cc"
 require "metanorma-standoc"
 require "metanorma/generic/converter"
@@ -19,8 +19,8 @@ module Metanorma
         presentation_xml_converter(node).convert("#{@filename}.xml")
         html_converter(node).convert("#{@filename}.presentation.xml",
                                      nil, false, "#{@filename}.html")
-        doc_converter(node).convert("#{@filename}.presentation.xml",
-                                    nil, false, "#{@filename}.doc")
+        Metanorma::Docx.convert("#{@filename}.presentation.xml",
+                                "#{@filename}.docx")
         pdf_converter(node)&.convert("#{@filename}.presentation.xml",
                                      nil, false, "#{@filename}.pdf")
       end
@@ -41,10 +41,6 @@ module Metanorma
         return if node.attr("no-pdf")
 
         IsoDoc::Cc::PdfConvert.new(pdf_extract_attributes(node))
-      end
-
-      def doc_converter(node)
-        IsoDoc::Cc::WordConvert.new(doc_extract_attributes(node))
       end
 
       def presentation_xml_converter(node)

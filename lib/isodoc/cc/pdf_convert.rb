@@ -1,4 +1,5 @@
 require_relative "base_convert"
+require_relative "init"
 require "metanorma-generic"
 require "isodoc"
 

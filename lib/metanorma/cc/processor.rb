@@ -20,6 +20,7 @@ module Metanorma
         footer: "#{DOCX_COPYRIGHT}\t%{page}",
         even_header: DOCX_HEADER,
         even_footer: "%{page}\t#{DOCX_COPYRIGHT}",
+        cover_header: DOCX_COPYRIGHT,
       }.freeze
 
       def configuration

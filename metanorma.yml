@@ -13,19 +13,7 @@ htmlstylesheet: lib/isodoc/cc/html/htmlstyle.scss
 html_normalfontsize: "15px"
 html_footnotefontsize: "0.9em"
 i18nyaml: lib/isodoc/cc/i18n-en.yaml
-word_bodyfont: '"Source Sans Pro","Arial",sans-serif'
-word_headerfont: '"Source Sans Pro","Arial",sans-serif'
-word_monospacefont: '"Source Code Pro","Courier New",monospace'
-word_normalfontsize: "10.5pt"
-word_smallerfontsize: "10.0pt"
-word_monospacefontsize: "10.0pt"
-word_footnotefontsize: "10.0pt"
-standardstylesheet: lib/isodoc/cc/html/cc.scss
 pdf_stylesheet: lib/isodoc/cc/cc.standard.xsl
-header: lib/isodoc/cc/html/header.html
-wordcoverpage: lib/isodoc/cc/html/word_cc_titlepage.html
-wordintropage: lib/isodoc/cc/html/word_cc_intro.html
-wordstylesheet: lib/isodoc/cc/html/wordstyle.scss
 boilerplate: lib/metanorma/cc/boilerplate.adoc
 webfont:
   - "https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700"

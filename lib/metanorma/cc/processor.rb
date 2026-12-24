@@ -8,6 +8,20 @@ module Metanorma
       # formats in parallel: one DOCX write at a time.
       DOCX_LOCK = Thread::Mutex.new
 
+      # Page header and footer of DOCX, worded as in the Word template;
+      # the %{...} are filled by Metanorma::Docx from bibdata. The CC
+      # identifier already ends in the year.
+      DOCX_HEADER = "The Calendaring and Scheduling Consortium, Inc. " \
+                    "%{identifier}".freeze
+      DOCX_COPYRIGHT = "© The Calendaring and Scheduling Consortium, Inc." \
+                       "%[ %{year}] – All rights reserved".freeze
+      DOCX_PAGE = {
+        header: "\t#{DOCX_HEADER}",
+        footer: "#{DOCX_COPYRIGHT}\t%{page}",
+        even_header: DOCX_HEADER,
+        even_footer: "%{page}\t#{DOCX_COPYRIGHT}",
+      }.freeze
+
       def configuration
         Metanorma::Cc.configuration
       end
@@ -74,7 +88,8 @@ module Metanorma
       def write_docx(presentation_xml, outname)
         DOCX_LOCK.synchronize do
           Metanorma::Docx.convert(presentation_xml,
-                                  outname.sub(/\.doc\z/i, ".docx"))
+                                  outname.sub(/\.doc\z/i, ".docx"),
+                                  **DOCX_PAGE)
         end
       end
     end

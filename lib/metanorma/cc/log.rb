@@ -35,6 +35,7 @@ module Metanorma
                    severity: 2 },
 
       }.freeze
+      Ractor.make_shareable(CC_LOG_MESSAGES)
       # rubocop:enable Naming/VariableNumber
 
       def log_messages

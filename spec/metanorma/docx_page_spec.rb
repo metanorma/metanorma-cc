@@ -3,6 +3,7 @@
 require "spec_helper"
 require "tmpdir"
 require "zip"
+require "moxml"
 
 # The DOCX page header, footer, page number and logo of the old Word output
 # (metanorma/metanorma#1930).
@@ -40,7 +41,7 @@ RSpec.describe Metanorma::Cc::Processor do
 
   def xml_parts(kind)
     parts.keys.grep(%r{\Aword/#{kind}\d+\.xml\z})
-      .map { |name| Nokogiri::XML(parts[name]) }
+      .map { |name| Moxml.parse(parts[name]) }
   end
 
   # The distinct lines of all headers or footers.
@@ -57,13 +58,12 @@ RSpec.describe Metanorma::Cc::Processor do
 
   # The header the first page shows.
   def first_page_header
-    document = Nokogiri::XML(parts["word/document.xml"])
-    id = document.at_xpath("//w:sectPr/w:headerReference[@w:type='first']/@r:id",
-                           "w" => document.root.namespaces["xmlns:w"],
-                           "r" => document.root.namespaces["xmlns:r"]).value
-    rels = Nokogiri::XML(parts["word/_rels/document.xml.rels"])
+    document = Moxml.parse(parts["word/document.xml"])
+    id = document.at_xpath("//w:sectPr/w:headerReference[@w:type='first']/@r:id")
+      .value
+    rels = Moxml.parse(parts["word/_rels/document.xml.rels"])
     target = rels.at_xpath("//*[@Id='#{id}']/@Target").value
-    Nokogiri::XML(parts["word/#{target}"]).xpath("//w:t").map(&:text).join
+    Moxml.parse(parts["word/#{target}"]).xpath("//w:t").map(&:text).join
   end
 
   it "heads the cover with the copyright line" do
@@ -90,7 +90,7 @@ RSpec.describe Metanorma::Cc::Processor do
   end
 
   it "mirrors the footer of even pages" do
-    settings = Nokogiri::XML(parts["word/settings.xml"])
+    settings = Moxml.parse(parts["word/settings.xml"])
 
     expect(settings.xpath("//w:evenAndOddHeaders").size).to eq 1
   end

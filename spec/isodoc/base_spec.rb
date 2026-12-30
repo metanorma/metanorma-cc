@@ -1,5 +1,6 @@
 require "spec_helper"
 require "fileutils"
+require "moxml"
 
 RSpec.describe Metanorma::Cc do
 
@@ -631,7 +632,7 @@ RSpec.describe Metanorma::Cc do
                 "lib", "isodoc", "cc", "cc.standard.xsl"),
       encoding: "utf-8",
     )
-    cover = Nokogiri::XML(xsl).at('//xsl:template[@name = "cover-page"]')
+    cover = Moxml.parse(xsl).at('//xsl:template[@name = "cover-page"]')
     expect(cover.to_s.scan("Recipients of this draft are invited").size).to eq 1
   end
 end

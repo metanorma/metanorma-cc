@@ -32,7 +32,7 @@ module Metanorma
         # the DEFAULT_ALIASES table in metanorma-core.
         @short = %i[cc]
         @input_format = :asciidoc
-        @asciidoctor_backend = :cc
+        @converter_backend = :cc
       end
 
       def output_formats

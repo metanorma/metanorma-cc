@@ -1,7 +1,7 @@
 require_relative "presentation/base_convert"
 require_relative "presentation/init"
 require "metanorma-generic"
-require "isodoc"
+require "metanorma/output"
 
 module Metanorma
   module Cc

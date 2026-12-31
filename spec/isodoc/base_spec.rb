@@ -628,7 +628,7 @@ RSpec.describe Metanorma::Cc do
   it "prints the patent rights sentence of the draft warning once on the cover" do
     xsl = File.read(
       File.join(File.dirname(__FILE__), "..", "..",
-                "lib", "isodoc", "cc", "cc.standard.xsl"),
+                "lib", "metanorma", "cc", "xsl", "cc.standard.xsl"),
       encoding: "utf-8",
     )
     cover = Nokogiri::XML(xsl).at('//xsl:template[@name = "cover-page"]')

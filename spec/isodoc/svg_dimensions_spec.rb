@@ -13,7 +13,7 @@ RSpec.describe "linked SVG dimensions" do
 
   before(:context) do
     stylesheet = ENV.fetch("CC_SVG_TEST_STYLESHEET") do
-      File.expand_path("../../lib/isodoc/cc/cc.standard.xsl", __dir__)
+      File.expand_path("../../lib/metanorma/cc/xsl/cc.standard.xsl", __dir__)
     end
     source = REXML::Document.new(File.read(stylesheet))
     namespaces = { "xsl" => "http://www.w3.org/1999/XSL/Transform",

@@ -7,12 +7,12 @@ html_bodyfont: '"Source Sans Pro",sans-serif'
 html_headerfont: '"Source Sans Pro",sans-serif'
 html_monospacefont: '"Source Code Pro",monospace'
 validate_rng_file: lib/metanorma/cc/cc.rng
-htmlcoverpage: lib/isodoc/cc/html/html_cc_titlepage.html
-htmlintropage: lib/isodoc/cc/html/html_cc_intro.html
-htmlstylesheet: lib/isodoc/cc/html/htmlstyle.scss
+htmlcoverpage: lib/metanorma/cc/presentation/html/html_cc_titlepage.html
+htmlintropage: lib/metanorma/cc/presentation/html/html_cc_intro.html
+htmlstylesheet: lib/metanorma/cc/presentation/html/htmlstyle.scss
 html_normalfontsize: "15px"
 html_footnotefontsize: "0.9em"
-i18nyaml: lib/isodoc/cc/i18n-en.yaml
+i18nyaml: lib/metanorma/cc/i18n/i18n-en.yaml
 pdf_stylesheet: lib/isodoc/cc/cc.standard.xsl
 boilerplate: lib/metanorma/cc/boilerplate.adoc
 webfont:

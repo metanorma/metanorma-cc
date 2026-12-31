@@ -1,12 +1,13 @@
-require "isodoc"
-require "isodoc/generic/init"
+require "metanorma/presentation"
+require "metanorma/generic/init"
 require_relative "base_convert"
 require_relative "metadata"
 require_relative "xref"
-require_relative "i18n"
+require_relative "../i18n"
 
-module IsoDoc
+module Metanorma
   module Cc
+    module Presentation
     module Init
       def metadata_init(lang, script, locale, i18n)
         @meta = Metadata.new(lang, script, locale, i18n)
@@ -25,9 +26,10 @@ module IsoDoc
     end
 
     # Xref host: the CC converter behaviour without an output-format stack.
-    class XrefHost < IsoDoc::Generic::XrefHost
+    class XrefHost < Metanorma::Generic::XrefHost
       include BaseConvert
       include Init
     end
   end
+end
 end

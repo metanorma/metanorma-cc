@@ -1,5 +1,5 @@
 require "asciidoctor"
-require "isodoc/cc/presentation_xml_convert"
+require "metanorma/cc/presentation/presentation_xml_convert"
 require "metanorma/docx"
 require "metanorma/cc"
 require "metanorma-standoc"
@@ -40,11 +40,11 @@ module Metanorma
       def pdf_converter(node)
         return if node.attr("no-pdf")
 
-        IsoDoc::Cc::PdfConvert.new(pdf_extract_attributes(node))
+        Metanorma::Cc::PdfConvert.new(pdf_extract_attributes(node))
       end
 
       def presentation_xml_converter(node)
-        IsoDoc::Cc::PresentationXMLConvert
+        Metanorma::Cc::Presentation::XMLConvert
           .new(doc_extract_attributes(node)
           .merge(output_formats: ::Metanorma::Cc::Processor.new.output_formats))
       end

@@ -1,4 +1,3 @@
-require "asciidoctor" unless defined? Asciidoctor::Converter
 require_relative "metanorma/cc/converter"
 require_relative "metanorma/cc/cleanup"
 require_relative "metanorma/cc/validate"

@@ -1,4 +1,3 @@
-require "asciidoctor"
 require "metanorma/cc/presentation/presentation_xml_convert"
 require "metanorma/docx"
 require "metanorma/cc"

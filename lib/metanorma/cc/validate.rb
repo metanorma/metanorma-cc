@@ -63,7 +63,7 @@ module Metanorma
         "//clause[descendant::references][not(parent::clause)]".freeze
 
       def sections_sequence_validate(root)
-        names = root.xpath(SECTIONS_XPATH)
+        names = root.xpath(SECTIONS_XPATH).to_a
         names = seqcheck(names, SEQ[0][:msg], SEQ[0][:val])
         n = names[0]
         names = seqcheck(names, SEQ[1][:msg], SEQ[1][:val])

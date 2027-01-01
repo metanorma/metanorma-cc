@@ -1,9 +1,10 @@
-require "isodoc"
+require "metanorma/presentation"
 require "metanorma/cc"
 
-module IsoDoc
+module Metanorma
   module Cc
-    class Metadata < IsoDoc::Generic::Metadata
+    module Presentation
+    class Metadata < Metanorma::Generic::Metadata
       def configuration
         Metanorma::Cc.configuration
       end
@@ -47,4 +48,5 @@ module IsoDoc
       end
     end
   end
+end
 end

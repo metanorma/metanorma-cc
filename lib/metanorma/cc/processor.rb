@@ -32,7 +32,7 @@ module Metanorma
         # the DEFAULT_ALIASES table in metanorma-core.
         @short = %i[cc]
         @input_format = :asciidoc
-        @asciidoctor_backend = :cc
+        @converter_backend = :cc
       end
 
       def output_formats
@@ -72,10 +72,10 @@ module Metanorma
         when :doc, :docx
           write_docx(isodoc_node || inname, outname)
         when :pdf
-          IsoDoc::Cc::PdfConvert.new(options)
+          Metanorma::Cc::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         when :presentation
-          IsoDoc::Cc::PresentationXMLConvert.new(options)
+          Metanorma::Cc::Presentation::XMLConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         else
           super

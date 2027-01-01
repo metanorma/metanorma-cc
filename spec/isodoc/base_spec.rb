@@ -413,7 +413,7 @@ RSpec.describe Metanorma::Cc do
           </bibliography>
        </csd-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Cc::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Cc::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to output
   end
@@ -506,7 +506,7 @@ RSpec.describe Metanorma::Cc do
           </preface>
        </iso-standard>
     INPUT
-    expect(strip_guid(IsoDoc::Cc::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Cc::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
   end
@@ -621,7 +621,7 @@ RSpec.describe Metanorma::Cc do
          </preface>
       </iso-standard>
     INPUT
-    expect(strip_guid(IsoDoc::Cc::PresentationXMLConvert.new(presxml_options)
+    expect(strip_guid(Metanorma::Cc::Presentation::XMLConvert.new(presxml_options)
       .convert("test", input, true)))
       .to be_xml_equivalent_to presxml
   end
@@ -629,7 +629,7 @@ RSpec.describe Metanorma::Cc do
   it "prints the patent rights sentence of the draft warning once on the cover" do
     xsl = File.read(
       File.join(File.dirname(__FILE__), "..", "..",
-                "lib", "isodoc", "cc", "cc.standard.xsl"),
+                "lib", "metanorma", "cc", "xsl", "cc.standard.xsl"),
       encoding: "utf-8",
     )
     cover = Moxml.parse(xsl).at('//xsl:template[@name = "cover-page"]')

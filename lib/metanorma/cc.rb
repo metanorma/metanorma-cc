@@ -1,6 +1,6 @@
 require "metanorma-core"
 require "metanorma-generic"
-require_relative "./cc/processor"
+require_relative "cc/processor"
 require "metanorma/cc/document"
 
 module Metanorma

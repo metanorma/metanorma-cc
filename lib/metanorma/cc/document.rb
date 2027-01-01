@@ -13,6 +13,7 @@ require "metanorma-generic"
 module Metanorma
   module Cc::Document
     autoload :Root, "metanorma/cc/document/root"
+    autoload :Builder, "metanorma/cc/document/builder"
   end
 end
 
